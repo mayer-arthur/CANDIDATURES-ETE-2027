@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lettre de motivation d’Arthur Mayer pour un stage à l’été 2027." data-en-content="Arthur Mayer’s cover letter for a Summer 2027 internship.">
+  <title data-en="Cover letter · Arthur Mayer · ITR Laboratories">Lettre de motivation · Arthur Mayer · ITR Laboratories</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="langue.js" defer></script>
+  <script src="entreprise.js" defer></script>
+  <script src="candidature.js" defer></script>
+  <script src="profil.js" defer></script>
+  <script src="lettre.js" defer></script>
+</head>
+<body class="letter-page">
+  <a class="skip-link" href="#contenu" data-en="Skip to content">Aller au contenu</a>
+  <header class="site-header">
+    <div class="wrap topbar">
+      <a class="brand" href="index.html" data-page-link aria-label="Accueil · Arthur Mayer" data-en-label="Home · Arthur Mayer"><span class="monogram" aria-hidden="true">AM</span><span>Arthur Mayer</span></a>
+      <nav class="site-nav" aria-label="Navigation principale" data-en-label="Main navigation">
+        <a href="index.html#projets" data-page-link data-en="Projects">Réalisations</a>
+        <a href="index.html#formation" data-page-link data-en="Education">Formation</a>
+        <a href="lettre.html" data-page-link data-en="Cover letter" aria-current="page">Lettre</a>
+      </nav>
+      <div class="header-actions">
+        <nav class="language-switch" aria-label="Langue du site" data-en-label="Site language">
+          <a href="?lang=fr" lang="fr-CA" hreflang="fr-CA" data-lang="fr">Français</a>
+          <a href="?lang=en" lang="en-CA" hreflang="en-CA" data-lang="en">English</a>
+        </nav>
+        <details class="cv-download">
+          <summary class="button button-quiet" data-en="CV PDF">CV PDF</summary>
+          <div class="cv-download-options">
+            <a href="assets/Arthur-Mayer-CV-FR.pdf" download hreflang="fr-CA" data-en="French" aria-label="Télécharger le CV en français (PDF)" data-en-label="Download the French CV (PDF)">Français</a>
+            <a href="assets/Arthur-Mayer-CV.pdf" download hreflang="en-CA" data-en="English" aria-label="Télécharger le CV en anglais (PDF)" data-en-label="Download the English CV (PDF)">Anglais</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu" class="wrap letter-main">
+    <header class="letter-heading">
+      <p class="eyebrow eyebrow-line"><span><span data-en="Application">Candidature</span> · <span data-candidature="periode">Été 2027</span></span></p>
+      <h1 data-en="Cover letter">Lettre de motivation</h1>
+      <div class="employer-target">
+        <span class="employer-mark"><img src="assets/itr-laboratories.png" width="150" height="150" alt=""></span>
+        <p class="letter-target" id="letter-target" hidden></p>
+      </div>
+    </header>
+
+    <div class="letter-layout">
+      <aside class="letter-sidebar" aria-label="Repères de candidature" data-en-label="Application details">
+        <dl>
+          <div><dt data-en="Position sought">Poste visé</dt><dd data-candidature="poste">Stage en biostatistique</dd></div>
+          <div><dt data-en="Location">Secteur</dt><dd data-candidature="lieu">Kirkland et l’ouest de Montréal</dd></div>
+          <div>
+            <dt data-en="Email">Courriel</dt>
+            <dd>
+              <a id="contact-email" href="mailto:mayerarthur32@gmail.com">mayerarthur32@gmail.com</a>
+              <button class="button button-quiet contact-copy" id="copy-email" type="button" data-en="Copy email address">Copier l’adresse</button>
+              <p class="feedback" id="contact-feedback" role="status"></p>
+            </dd>
+          </div>
+          <div><dt>LinkedIn</dt><dd><a href="https://ca.linkedin.com/in/arthur-mayer-649a742bb" rel="noopener noreferrer" target="_blank" aria-label="Profil LinkedIn d’Arthur Mayer" data-en-label="Arthur Mayer’s LinkedIn profile">Arthur Mayer</a></dd></div>
+        </dl>
+        <div class="letter-actions actions">
+          <button class="button button-primary" id="print-button" type="button" data-en="Print / PDF">Imprimer / PDF</button>
+          <button class="button button-quiet" id="copy-button" type="button" data-en="Copy letter">Copier la lettre</button>
+        </div>
+        <p class="feedback" id="feedback" role="status"></p>
+      </aside>
+
+      <article class="letter-paper" aria-labelledby="letter-subject" id="letter-preview">
+        <header class="letter-identity">
+          <strong>Arthur Mayer</strong>
+          <span data-en="Montréal, Quebec">Montréal, Québec</span>
+          <a href="mailto:mayerarthur32@gmail.com">mayerarthur32@gmail.com</a>
+        </header>
+        <h2 id="letter-subject">Objet : Stage en biostatistique · Été 2027</h2>
+        <p data-en="Dear Hiring Team,">Madame, Monsieur,</p>
+        <p id="letter-opening">À l’Université Laval, je poursuis une maîtrise en biostatistique après un baccalauréat avec spécialisation en statistique à l’Université Concordia. Je cherche un stage à l’été 2027 pour contribuer à la préparation, à l’analyse et à la validation de données cliniques.</p>
+        <p id="letter-motivation" hidden></p>
+        <div id="letter-evidence">
+          <p>Dans un projet sur l’essai de la Veterans Administration portant sur le cancer du poumon, j’ai comparé la survie des groupes de traitement dans R. J’ai estimé les courbes de Kaplan–Meier, comparé les modèles de Cox bruts et ajustés et examiné l’hypothèse de risques proportionnels. Documenter les choix et les diagnostics dans Quarto m’a permis de rendre l’analyse vérifiable.</p>
+          <p>Dans un projet d’équipe sur les urgences au Québec, j’ai automatisé la collecte avec GitHub Actions et relié le prototype Shiny au CSV du dépôt privé. Un jeton en lecture seule donne au serveur l’accès nécessaire pour actualiser les visualisations au fil des collectes. J’ai vérifié hors ligne que le prototype affiche les nouvelles données et conserve les dernières données valides en cas d’échec.</p>
+        </div>
+        <p id="letter-closing">Je souhaite mettre cette rigueur au service d’une équipe de recherche clinique ou de programmation statistique, en contribuant à des analyses et à des contrôles que mes collègues pourront reprendre. J’aimerais échanger avec vous sur les besoins de votre équipe et la contribution que je pourrais y apporter.</p>
+        <p class="signature"><span data-en="Sincerely,">Cordialement,</span><br><strong>Arthur Mayer</strong></p>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

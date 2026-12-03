@@ -1,0 +1,141 @@
+[
+  {
+    "slug": "iqvia",
+    "dossier": "IQVIA",
+    "entreprise": "IQVIA",
+    "theme": {"primaire":"#005882","accent":"#65E2EB"},
+    "projets": ["survie","shiny","jointure","prevision","laliga"],
+    "fr": {"lieu": "Kirkland, Québec", "domaines": ["biostatistique","programmation statistique","analyse de données de santé"]},
+    "en": {"lieu": "Kirkland, Quebec", "domaines": ["biostatistics","statistical programming","health data analysis"]}
+  },
+  {
+    "slug": "merck",
+    "dossier": "Merck Canada",
+    "entreprise": "Merck Canada (MSD)",
+    "theme": {"primaire":"#00756D","accent":"#A4E6DA"},
+    "projets": ["survie","jointure","shiny","prevision","laliga"],
+    "fr": {"lieu": "Kirkland, Québec", "domaines": ["biostatistique","programmation statistique","analyse de données cliniques"]},
+    "en": {"lieu": "Kirkland, Quebec", "domaines": ["biostatistics","statistical programming","clinical data analysis"]}
+  },
+  {
+    "slug": "pfizer",
+    "dossier": "Pfizer Canada",
+    "entreprise": "Pfizer Canada",
+    "theme": {"primaire":"#0000C9","accent":"#97DAFF"},
+    "projets": ["survie","shiny","jointure","prevision","laliga"],
+    "fr": {"lieu": "Kirkland, Québec", "domaines": ["biostatistique","programmation statistique","science des données de santé"]},
+    "en": {"lieu": "Kirkland, Quebec", "domaines": ["biostatistics","statistical programming","health data science"]}
+  },
+  {
+    "slug": "organon",
+    "dossier": "Organon",
+    "entreprise": "Organon",
+    "projets": ["survie","shiny","jointure","prevision","laliga"],
+    "fr": {"lieu": "Kirkland, Québec", "domaines": ["santé des femmes","affaires médicales","accès au marché"]},
+    "en": {"lieu": "Kirkland, Quebec", "domaines": ["women’s health","medical affairs","market access"]}
+  },
+  {
+    "slug": "jubilant-radiopharma",
+    "dossier": "Jubilant Radiopharma",
+    "entreprise": "Jubilant Radiopharma / DraxImage",
+    "projets": ["jointure","prevision","shiny","survie","laliga"],
+    "fr": {"lieu": "Kirkland, Québec", "domaines": ["radiopharmaceutiques","qualité","analyse de données de procédés"]},
+    "en": {"lieu": "Kirkland, Quebec", "domaines": ["radiopharmaceuticals","quality","process data analysis"]}
+  },
+  {
+    "slug": "jubilant-hollisterstier",
+    "dossier": "Jubilant HollisterStier",
+    "entreprise": "Jubilant HollisterStier",
+    "projets": ["jointure","prevision","shiny","survie","laliga"],
+    "fr": {"lieu": "Kirkland, Québec", "domaines": ["fabrication stérile","validation","analyse de procédés"]},
+    "en": {"lieu": "Kirkland, Quebec", "domaines": ["sterile manufacturing","validation","process analysis"]}
+  },
+  {
+    "slug": "zoetis",
+    "dossier": "Zoetis",
+    "entreprise": "Zoetis",
+    "projets": ["survie","shiny","jointure","prevision","laliga"],
+    "fr": {"lieu": "Kirkland, Québec", "domaines": ["santé animale","analyse de données","pharmacovigilance"]},
+    "en": {"lieu": "Kirkland, Quebec", "domaines": ["animal health","data analysis","pharmacovigilance"]}
+  },
+  {
+    "slug": "accord-healthcare",
+    "dossier": "Accord Healthcare",
+    "entreprise": "Accord Healthcare",
+    "projets": ["jointure","prevision","shiny","survie","laliga"],
+    "fr": {"lieu": "Kirkland, Québec", "domaines": ["génériques et biosimilaires","qualité","données réglementaires"]},
+    "en": {"lieu": "Kirkland, Quebec", "domaines": ["generics and biosimilars","quality","regulatory data"]}
+  },
+  {
+    "slug": "charles-river",
+    "dossier": "Charles River Laboratories",
+    "entreprise": "Charles River Laboratories",
+    "projets": ["survie","jointure","shiny","prevision","laliga"],
+    "fr": {"lieu": "Senneville, Québec", "domaines": ["toxicologie","analyse de données d’études","biostatistique préclinique"]},
+    "en": {"lieu": "Senneville, Quebec", "domaines": ["toxicology","study data analysis","preclinical biostatistics"]}
+  },
+  {
+    "slug": "itr",
+    "dossier": "ITR Laboratories",
+    "entreprise": "ITR Laboratories",
+    "projets": ["survie","jointure","shiny","prevision","laliga"],
+    "fr": {"lieu": "Baie-D’Urfé, Québec", "domaines": ["toxicologie","analyse de données d’études précliniques"]},
+    "en": {"lieu": "Baie-D’Urfé, Quebec", "domaines": ["toxicology","preclinical study data analysis"]}
+  },
+  {
+    "slug": "galderma",
+    "dossier": "Galderma",
+    "entreprise": "Galderma",
+    "projets": ["jointure","prevision","shiny","survie","laliga"],
+    "fr": {"lieu": "Baie-D’Urfé, Québec", "domaines": ["fabrication en dermatologie","qualité","analyse de procédés"]},
+    "en": {"lieu": "Baie-D’Urfé, Quebec", "domaines": ["dermatology manufacturing","quality","process analysis"]}
+  },
+  {
+    "slug": "delpharm",
+    "dossier": "Delpharm Montreal",
+    "entreprise": "Delpharm Montréal",
+    "projets": ["jointure","prevision","shiny","survie","laliga"],
+    "fr": {"lieu": "Pointe-Claire, Québec", "domaines": ["fabrication pharmaceutique","qualité","validation"]},
+    "en": {"lieu": "Pointe-Claire, Quebec", "domaines": ["pharmaceutical manufacturing","quality","validation"]}
+  },
+  {
+    "slug": "odan",
+    "dossier": "Odan Laboratories",
+    "entreprise": "Odan Laboratories",
+    "projets": ["jointure","prevision","shiny","survie","laliga"],
+    "fr": {"lieu": "Pointe-Claire, Québec", "domaines": ["pharmaceutique spécialisée","assurance qualité","affaires réglementaires"]},
+    "en": {"lieu": "Pointe-Claire, Quebec", "domaines": ["specialty pharmaceuticals","quality assurance","regulatory affairs"]}
+  },
+  {
+    "slug": "abbvie",
+    "dossier": "AbbVie",
+    "entreprise": "AbbVie",
+    "projets": ["survie","shiny","jointure","prevision","laliga"],
+    "fr": {"lieu": "Saint-Laurent, Montréal", "domaines": ["affaires médicales","données de santé","accès au marché"]},
+    "en": {"lieu": "Saint-Laurent, Montréal", "domaines": ["medical affairs","health data","market access"]}
+  },
+  {
+    "slug": "bristol-myers-squibb",
+    "dossier": "Bristol Myers Squibb",
+    "entreprise": "Bristol Myers Squibb",
+    "projets": ["survie","shiny","jointure","prevision","laliga"],
+    "fr": {"lieu": "Saint-Laurent, Montréal", "domaines": ["oncologie","données cliniques","affaires médicales"]},
+    "en": {"lieu": "Saint-Laurent, Montréal", "domaines": ["oncology","clinical data","medical affairs"]}
+  },
+  {
+    "slug": "pharmascience",
+    "dossier": "Pharmascience",
+    "entreprise": "Pharmascience",
+    "projets": ["jointure","prevision","shiny","survie","laliga"],
+    "fr": {"lieu": "Montréal, secteur Royalmount", "domaines": ["fabrication pharmaceutique","qualité","analyse de données de procédés"]},
+    "en": {"lieu": "Montréal, Royalmount area", "domaines": ["pharmaceutical manufacturing","quality","process data analysis"]}
+  },
+  {
+    "slug": "mckesson",
+    "dossier": "McKesson Canada",
+    "entreprise": "McKesson Canada",
+    "projets": ["shiny","jointure","prevision","survie","laliga"],
+    "fr": {"lieu": "Saint-Laurent, Montréal", "domaines": ["services pharmaceutiques","analytique","données de santé"]},
+    "en": {"lieu": "Saint-Laurent, Montréal", "domaines": ["pharmaceutical services","analytics","health data"]}
+  }
+]
