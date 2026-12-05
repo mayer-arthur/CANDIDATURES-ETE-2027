@@ -61,7 +61,7 @@ Le script crée `COMPANY WEBSITES/<entreprise>/dist/` avec les deux pages, les d
 | --- | --- |
 | `fr` et `en` | Dans les deux versions, préciser `poste`, `lieu` et `periode` selon l’offre. Utiliser `accroche` pour relier le profil à une mission du poste. |
 | `theme.primaire`, `theme.accent` | Renseigner des couleurs hexadécimales inspirées de l’entreprise. La palette du gabarit sert de valeur par défaut. |
-| `projets` | Ordonner les identifiants `survie`, `shiny`, `jointure`, `prevision` et `laliga`. Le premier projet devient la vedette. |
+| `projets` | Ordonner les identifiants `survie`, `shiny`, `jointure`, `prevision`, `laliga` et `jury`. Le premier projet devient la vedette. |
 | `fr.engagements`, `en.engagements` | Adapter au besoin les habitudes de travail présentées. Chaque entrée contient un `titre` et une `description` appuyés par un exemple réel. |
 | `fr.lettre`, `en.lettre` | Renseigner `ouverture`, `motivation`, `preuves` et `conclusion` selon le poste. Dans une candidature à une offre, citer une mission concrète et l’appuyer par une ou deux réalisations vérifiables. |
 

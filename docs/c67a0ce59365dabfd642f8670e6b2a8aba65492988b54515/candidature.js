@@ -26,10 +26,11 @@ window.CANDIDATURE = {
   ],
   projets: [
     {
+      id: "survie",
       vedette: true,
       categorie: "Biostatistique · Essai clinique",
       titre: "Analyse de survie en oncologie",
-      description: "J’ai comparé la survie de deux groupes de traitement à partir des données de 137 patients d’un essai de la Veterans Administration sur le cancer du poumon.",
+      description: "J’ai analysé le temps jusqu’au décès de 137 patients d’un essai historique de la Veterans Administration sur le cancer du poumon. Je voulais savoir ce que les données permettaient de conclure sur la survie avec le traitement expérimental.",
       outils: ["R", "survival", "Quarto"],
       parcours: [
         { titre: "Préparer les données", description: "Vérifier le codage des traitements, du suivi et de la censure." },
@@ -37,14 +38,16 @@ window.CANDIDATURE = {
         { titre: "Vérifier le modèle", description: "Examiner l’hypothèse de risques proportionnels et documenter les résultats dans Quarto." }
       ],
       details: [
-        { titre: "Méthodes", description: "Estimation de Kaplan–Meier, test du log-rank et régression de Cox." },
-        { titre: "Interprétation", description: "Comparaison des modèles bruts et ajustés, estimation des rapports de risques et examen de l’hypothèse de risques proportionnels." }
+        { titre: "Données et analyse", description: "J’ai vérifié les groupes, les temps de suivi et le codage des 128 décès et des 9 observations censurées. J’ai estimé les courbes de Kaplan–Meier, appliqué un test du log-rank et comparé les modèles de Cox brut et ajusté." },
+        { titre: "Résultat", description: "Pour le traitement expérimental par rapport au traitement standard, le rapport des risques instantanés brut est de 1,02 (IC à 95 % de 0,71 à 1,45). Cet intervalle reste compatible avec une diminution ou une augmentation du risque." },
+        { titre: "Diagnostic et limite", description: "Le test global fondé sur les résidus de Schoenfeld met en défaut l’hypothèse des risques proportionnels dans le modèle ajusté. Ce diagnostic limite l’interprétation d’un rapport constant. Le petit échantillon historique limite aussi la généralisation." }
       ]
     },
     {
+      id: "shiny",
       categorie: "Santé publique · Projet d’équipe",
-      titre: "Prototype Shiny à actualisation automatique",
-      description: "Pour un projet sur les délais d’attente au Québec, j’ai automatisé la collecte des indicateurs d’urgence et ajouté au prototype Shiny une lecture authentifiée du CSV dans le dépôt privé. Les graphiques et tableaux peuvent suivre les nouvelles données sans redéployer l’application après chaque collecte.",
+      titre: "Suivre les délais aux urgences avec Shiny",
+      description: "Dans un projet d’équipe sur les urgences du Québec, j’ai écrit le collecteur R et configuré GitHub Actions pour 16 régions. L’actualisation que j’ai prototypée a été intégrée à l’application Shiny pour mettre à jour les tableaux et graphiques sans redéploiement.",
       outils: ["R", "Shiny", "GitHub Actions", "API GitHub"],
       parcours: [
         { titre: "Collecte programmée", description: "GitHub Actions lance le script R aux heures prévues." },
@@ -52,34 +55,39 @@ window.CANDIDATURE = {
         { titre: "Tableau de bord Shiny", description: "Le prototype vérifie la source à l’ouverture, puis toutes les 15 minutes pendant l’utilisation." }
       ],
       details: [
-        { titre: "Ma contribution", description: "J’ai relié la collecte au prototype avec un jeton GitHub en lecture seule côté serveur. Les visualisations se recalculent sur les données reçues." },
-        { titre: "En cas de problème", description: "Le prototype valide le CSV et conserve les dernières données valides si une lecture échoue. Une copie locale sert de secours au démarrage." },
-        { titre: "Vérification", description: "Les tests hors ligne simulent la lecture GitHub et ses erreurs. Ils vérifient les 16 régions et la mise à jour des sorties réactives." }
+        { titre: "Collecte et actualisation", description: "Le workflow est programmé trois fois par jour et enregistre le CSV versionné lorsqu’il change. Shiny lit ce fichier privé avec une authentification côté serveur à l’ouverture, toutes les 15 minutes pendant la session et à la demande." },
+        { titre: "Reprise après erreur", description: "J’ai prévu un contrôle du CSV, le maintien des dernières données valides en cas d’échec et une copie locale de secours au démarrage. Les tests hors ligne simulent des pannes et la reprise, vérifient les calculs pour les 16 régions et rejettent un historique tronqué." },
+        { titre: "Portée des indicateurs", description: "Le tableau de bord repose sur des relevés à des heures précises. Des valeurs régionales peuvent manquer et l’actualisation de l’écran ne rend pas la collecte continue." }
       ],
       lien: { url: liensProjets.collecte, libelle: "Voir la partie collecte" }
     },
     {
+      id: "jointure",
       categorie: "Qualité des données · Défi technique",
       titre: "Choisir une clé de jointure qui préserve les lots",
-      description: "Dans un exercice sur des scénarios tarifaires, joindre sur le code seul multipliait les lignes et faussait le nombre de lots à analyser.",
+      description: "Au Défi 2 du cours STT-6230, j’ai comparé deux scénarios de surtaxe sur 10 lots fictifs. Le même code pouvait apparaître dans plusieurs tables tarifaires. Une jointure sur le code seul produisait 25 lignes dans le deuxième scénario.",
       outils: ["R", "Jointures", "Quarto"],
       details: [
-        { titre: "Correction", description: "J’ai utilisé la paire source–code et conservé le code comme texte pour préserver les zéros initiaux." },
-        { titre: "Résultat", description: "Dans le scénario après, la clé composite a ramené l’effectif de 25 lignes à 10 lots. Les montants non calculables sont restés manquants." }
+        { titre: "Clé et contrôles", description: "J’ai gardé les codes sous forme de texte, vérifié l’unicité de la paire source–code et contrôlé le nombre de lignes après la jointure. La clé composite conserve exactement un enregistrement par lot dans chaque scénario." },
+        { titre: "Résultat simulé", description: "Pour les neuf lots calculables, la surtaxe passe de 32 500 à 61 750 CAD. Un calcul manuel retrouve les 20 000 CAD de surtaxe du lot de 40 000 CAD au taux de 50 %." },
+        { titre: "Valeurs manquantes", description: "La valeur inconnue du dixième lot empêche de calculer sa surtaxe et le total des dix lots. Un taux de 0 % a un sens distinct et correspond ici à un code absent de la table tarifaire du scénario." }
       ],
       lien: { url: liensProjets.jointure, libelle: "Voir l’étude de cas" }
     },
     {
+      id: "prevision",
       categorie: "Prévision · Séries chronologiques",
       titre: "Prévoir des ventes et valider les écarts",
-      description: "J’ai construit une chaîne R et Quarto pour passer des données de facturation à une prévision mensuelle, puis comparer les prévisions enregistrées aux résultats observés.",
+      description: "J’ai construit une série de ventes nettes à partir de 32 mois de facturation. Pour évaluer les modèles dans l’ordre du temps, j’ai comparé neuf approches à huit dates de départ et produit des prévisions jusqu’à sept mois d’avance.",
       outils: ["R", "Quarto", "Séries chronologiques"],
       details: [
-        { titre: "Travail réalisé", description: "Préparation de l’historique, comparaison de neuf modèles et documentation du modèle retenu." },
-        { titre: "Validation", description: "Les prévisions originales ont été figées avant leur évaluation rétrospective, afin de mesurer les écarts sur les valeurs observées sans réajuster le modèle." }
+        { titre: "Sélection du modèle", description: "Le modèle ETS segmenté arrive en tête des tests sur l’historique. Son erreur absolue pondérée (WAPE) est de 4,02 %." },
+        { titre: "Comparaison d’avril à septembre 2026", description: "J’ai évalué les prévisions sauvegardées sans réajuster les modèles. La référence saisonnière naïve obtient une WAPE de 6,67 %, contre 14,84 % pour l’ETS segmenté. Le modèle retenu sur l’historique s’est donc moins bien comporté sur ces mois." },
+        { titre: "Limite du bilan", description: "Octobre est exclu parce que les données sont partielles. Le bilan demeure rétrospectif et provisoire. La date d’émission des prévisions et la clôture comptable n’ont pas été confirmées." }
       ]
     },
     {
+      id: "laliga",
       categorie: "Simulation statistique · Concordia",
       titre: "Prédire le classement final de LaLiga 2025–2026",
       description: "Pour mon cours Topics in Statistics, j’ai modélisé la fin de saison des 20 clubs à partir des résultats des 12 premières journées. L’objectif était d’estimer les probabilités de finir champion, dans les quatre premiers ou dans la zone de relégation.",
@@ -88,7 +96,7 @@ window.CANDIDATURE = {
         { titre: "Des résultats observés aux scores simulés", description: "J’ai estimé les forces offensives et défensives des clubs à partir des matchs joués. Le modèle tire séparément les buts à domicile et à l’extérieur selon des lois de Poisson. J’ai aussi exploré le bootstrap au cours du projet." },
         { titre: "10 000 scénarios de fin de saison", description: "Chaque scénario rejoue les 260 matchs restants. Les 10 000 scénarios représentent 2,6 millions de matchs simulés. Après chaque scénario, je recalcule les points et le classement." },
         { titre: "Probabilités par club", description: "Je compte la proportion de scénarios où chaque club termine premier, parmi les quatre premiers ou parmi les trois derniers. Dans le tableau exporté, le Real Madrid finit premier dans 43,37 % des scénarios et le FC Barcelone dans 42,00 %." },
-        { titre: "Interprétation", description: "Ces proportions dépendent des résultats disponibles après la 12e journée et de la façon dont les forces des équipes et les scores sont modélisés." }
+        { titre: "Deux façons de lire la projection", description: "Le classement par points moyens résume les 10 000 scénarios. Les probabilités de rang indiquent à quelle fréquence chaque club atteint une position. Le tableau ci-dessous compare le classement par points moyens au résultat officiel." }
       ],
       comparaison: {
         "titre": "Comparaison au classement final",
@@ -141,6 +149,18 @@ window.CANDIDATURE = {
           }
         ]
       }
+    },
+    {
+      id: "jury",
+      categorie: "Programmation R · Université Laval",
+      titre: "Tester une règle de classement avec des notes à égalité",
+      description: "Au Défi 3 du cours STT-6230, j’ai comparé deux règles de notation pour trois courts métrages. La première utilise les cinq notes du jury. La deuxième moyenne les trois notes centrales.",
+      outils: ["R", "S3", "ggplot2", "Quarto"],
+      details: [
+        { titre: "Le cas qui révèle l’erreur", description: "Avec les notes 2, 2, 6, 8 et 10, un filtre qui enlève toutes les valeurs extrêmes donne 7 au lieu de 5,33. Je trie les notes et retiens les positions 2 à 4 pour enlever exactement une occurrence à chaque extrémité." },
+        { titre: "Tests de validation", description: "J’ai comparé l’objet S3 et les sorties des méthodes print et plot à un objet de référence. J’ai aussi testé le cas où les cinq notes sont identiques. Le rapport de cours documente l’aide de Codex." },
+        { titre: "Résultat et portée", description: "Le gagnant passe de Hors champ à Reflets selon la règle. Les agrégats sont compatibles avec un à quatre jurés ayant préféré Reflets à Hors champ. Ils ne permettent pas de déduire un nombre unique." }
+      ]
     }
   ],
   lettre: {
@@ -173,10 +193,11 @@ if (document.documentElement.lang === "en-CA") {
     ],
     projets: [
       {
+        id: "survie",
         vedette: true,
         categorie: "Biostatistics · Clinical trial",
         titre: "Survival analysis in oncology",
-        description: "I compared survival between two treatment groups using data from 137 patients in a Veterans Administration lung cancer trial.",
+        description: "I analysed time to death for 137 patients in a historical Veterans Administration lung cancer trial. I wanted to understand what the data could establish about survival under the experimental treatment.",
         outils: ["R", "survival", "Quarto"],
         parcours: [
           { titre: "Prepare the data", description: "Check the coding of treatments, follow-up times, and censoring." },
@@ -184,14 +205,16 @@ if (document.documentElement.lang === "en-CA") {
           { titre: "Check the model", description: "Assess the proportional hazards assumption and document the results in Quarto." }
         ],
         details: [
-          { titre: "Methods", description: "Kaplan–Meier estimation, log-rank test, and Cox regression." },
-          { titre: "Interpretation", description: "Compared unadjusted and adjusted models, estimated hazard ratios, and assessed the proportional hazards assumption." }
+          { titre: "Data and analysis", description: "I checked treatment groups, follow-up times, and the coding of 128 deaths and nine censored observations. I estimated Kaplan–Meier curves, ran a log-rank test, and compared unadjusted and adjusted Cox models." },
+          { titre: "Result", description: "The unadjusted hazard ratio for experimental versus standard treatment was 1.02 (95% CI 0.71–1.45). The interval is compatible with either a decrease or an increase in hazard." },
+          { titre: "Diagnostic and limitation", description: "The global Schoenfeld residual test indicated a proportional hazards violation in the adjusted model. This limits the interpretation of a constant hazard ratio. The small historical sample also limits generalizability." }
         ]
       },
       {
+        id: "shiny",
         categorie: "Public health · Team project",
-        titre: "A Shiny prototype that refreshes automatically",
-        description: "For a project on emergency department wait times in Quebec, I automated data collection and connected the Shiny prototype to a CSV file in the private repository. The charts and tables can display new data without redeploying the app after each update.",
+        titre: "Tracking emergency department wait times with Shiny",
+        description: "For a team project on Quebec emergency departments, I wrote the R collector and configured GitHub Actions for 16 regions. The team integrated my refresh prototype into the Shiny application so that charts and tables can update without redeployment.",
         outils: ["R", "Shiny", "GitHub Actions", "GitHub API"],
         parcours: [
           { titre: "Scheduled collection", description: "GitHub Actions runs the R script on a schedule." },
@@ -199,34 +222,39 @@ if (document.documentElement.lang === "en-CA") {
           { titre: "Shiny dashboard", description: "The prototype checks for updates when it opens and every 15 minutes during an active session." }
         ],
         details: [
-          { titre: "My contribution", description: "I connected the data pipeline to the prototype with a read-only GitHub token on the server. The charts and tables update when new data arrives." },
-          { titre: "Handling failures", description: "The prototype validates the CSV and keeps the last valid data if a read fails. A local copy provides a fallback on startup." },
-          { titre: "Testing", description: "Offline tests simulate successful and failed GitHub reads. They check coverage of all 16 regions and confirm that reactive outputs update." }
+          { titre: "Collection and refresh", description: "The workflow runs on a three-times-daily schedule and records a new version of the CSV when it changes. Shiny reads the private file using server-side authentication at startup, every 15 minutes during the session, and on demand." },
+          { titre: "Failure recovery", description: "I added CSV validation, a way to retain the last valid data after a failed read, and a local startup fallback. Offline tests simulate outages and recovery, check all 16 regional calculations, and reject truncated histories." },
+          { titre: "Scope of the indicators", description: "The dashboard relies on snapshots taken at specific times. Some regional values may be missing, and refreshing the display does not make collection continuous." }
         ],
         lien: { url: liensProjets.collecte, libelle: "See the data collection case study (French)" }
       },
       {
+        id: "jointure",
         categorie: "Data quality · Technical exercise",
         titre: "Choosing a join key that preserves batch counts",
-        description: "In an exercise on tariff scenarios, joining on the code alone multiplied rows and distorted the number of batches to analyse.",
+        description: "In Challenge 2 of STT-6230, I compared two surcharge scenarios for 10 fictional import batches. A code could appear in several rate tables. Joining on the code alone produced 25 rows in the second scenario.",
         outils: ["R", "Data joins", "Quarto"],
         details: [
-          { titre: "Fix", description: "I used the source and code together as the join key and kept the code as text to preserve leading zeros." },
-          { titre: "Result", description: "In the post-change scenario, the composite key reduced 25 rows to 10 batches. Amounts that could not be calculated stayed missing." }
+          { titre: "Join key and checks", description: "I kept codes as text, checked that each source–code pair was unique, and verified the row counts after the join. The composite key keeps exactly one record per batch in each scenario." },
+          { titre: "Simulated result", description: "For the nine batches with calculable amounts, surcharges rose from CAD 32,500 to CAD 61,750. A manual check reproduced the CAD 20,000 surcharge on a CAD 40,000 batch at a 50% rate." },
+          { titre: "Missing values", description: "The unknown value of the tenth batch leaves its surcharge and the all-batch total unknown. A 0% rate has a separate meaning here and applies when the code is absent from the scenario’s rate table." }
         ],
         lien: { url: liensProjets.jointure, libelle: "Read the case study (French)" }
       },
       {
+        id: "prevision",
         categorie: "Forecasting · Time series",
         titre: "Forecasting sales and measuring forecast error",
-        description: "I built a workflow in R and Quarto to generate monthly sales forecasts from billing data and compare the recorded forecasts with observed results.",
+        description: "I built a monthly net sales series from 32 months of billing records. To evaluate the models in chronological order, I compared nine approaches at eight starting dates and forecast up to seven months ahead.",
         outils: ["R", "Quarto", "Time series"],
         details: [
-          { titre: "My work", description: "Prepared the historical data, compared nine models, and documented the selected model." },
-          { titre: "Validation", description: "I saved the original forecasts before evaluating them against actual sales, so I could measure forecast error without refitting the model." }
+          { titre: "Model selection", description: "Segmented ETS performed best in the historical tests, with weighted absolute percentage error (WAPE) of 4.02%." },
+          { titre: "April–September 2026 comparison", description: "I evaluated the saved forecasts without refitting. The seasonal naïve benchmark achieved 6.67% WAPE versus 14.84% for segmented ETS. The model selected on historical data performed worse on these months." },
+          { titre: "Evaluation limits", description: "I excluded October because its data were incomplete. The evaluation remains retrospective and provisional. The forecast issue date and accounting close were unverified." }
         ]
       },
       {
+        id: "laliga",
         categorie: "Statistical simulation · Concordia",
         titre: "Predicting the final 2025–26 LaLiga standings",
         description: "For my Topics in Statistics course, I modelled the rest of the season for all 20 clubs using results from the first 12 matchdays. The goal was to estimate each club’s chances of winning the title, finishing in the top four, or being relegated.",
@@ -235,7 +263,7 @@ if (document.documentElement.lang === "en-CA") {
           { titre: "From observed results to simulated scores", description: "I estimated club attack and defence strengths from completed matches. The model draws home and away goal counts separately from Poisson distributions. I also explored bootstrapping during the project." },
           { titre: "10,000 end-of-season scenarios", description: "Each scenario replays the 260 remaining fixtures. Across 10,000 scenarios, that is 2.6 million simulated matches. After each scenario, I recalculate the point totals and standings." },
           { titre: "Probabilities by club", description: "I count the share of scenarios in which each club finishes first, in the top four, or in the bottom three. In the exported results, Real Madrid finishes first in 43.37% of scenarios and FC Barcelona in 42.00%." },
-          { titre: "Interpretation", description: "These proportions depend on the results available after matchday 12 and on how the model represents team strengths and scores." }
+          { titre: "Two ways to read the forecast", description: "The ranking by average points summarizes all 10,000 scenarios. Rank probabilities show how often each club reaches a position. The table below compares the average-points ranking with the official standings." }
         ],
         comparaison: {
           "titre": "Comparison with the final standings",
@@ -288,6 +316,18 @@ if (document.documentElement.lang === "en-CA") {
             }
           ]
         }
+      },
+      {
+        id: "jury",
+        categorie: "R programming · Université Laval",
+        titre: "Testing a ranking rule when scores tie",
+        description: "In Challenge 3 of STT-6230, I compared two rating rules for three short films. The first uses all five juror scores. The second averages the middle three.",
+        outils: ["R", "S3", "ggplot2", "Quarto"],
+        details: [
+          { titre: "The case that exposed the error", description: "For scores of 2, 2, 6, 8, and 10, filtering out all values equal to either extreme gives 7 instead of 5.33. I sort the scores and keep positions 2–4 to remove exactly one occurrence at each end." },
+          { titre: "Validation checks", description: "I checked the S3 object and the outputs of its print and plot methods against a reference object. I also tested the case where all five scores are identical. The course report documents the use of Codex assistance." },
+          { titre: "Result and scope", description: "The winner changes from Hors champ to Reflets under the second rule. The summary scores are compatible with one to four jurors favouring Reflets over Hors champ. They cannot identify a single count." }
+        ]
       }
     ],
     lettre: {
